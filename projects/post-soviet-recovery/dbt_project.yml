@@ -1,0 +1,31 @@
+name: post_soviet_recovery
+version: "1.0.0"
+config-version: 2
+profile: post_soviet_recovery
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "logs"]
+
+vars:
+  base_year: 1990          # index = 100, last full Soviet-era benchmark
+  convergence_start: 1995  # after the initial collapse in most countries
+  benchmark_country: Germany
+
+models:
+  post_soviet_recovery:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  post_soviet_recovery:
+    maddison_gdp:
+      +column_types:
+        country: text
+        year: integer
+        gdp: numeric
+        population: bigint

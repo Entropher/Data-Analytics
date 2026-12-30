@@ -1,0 +1,48 @@
+version: 2
+
+seeds:
+  - name: maddison_gdp
+    description: >
+      Maddison Project Database 2023 GDP (international dollars, 2011 prices) and
+      population, as published by Our World in Data.
+    columns:
+      - name: country
+        data_tests: [not_null]
+      - name: year
+        data_tests: [not_null]
+      - name: gdp
+        data_tests: [not_null]
+      - name: population
+        data_tests: [not_null]
+
+models:
+  - name: stg_gdp_per_capita
+    description: GDP per capita by country and year.
+    columns:
+      - name: gdp_per_capita
+        data_tests: [not_null]
+
+  - name: fct_country_year
+    description: One row per country and year, with the 1990 index and the level relative to Germany.
+    columns:
+      - name: index_base_100
+        data_tests: [not_null]
+      - name: pct_of_benchmark
+        data_tests: [not_null]
+
+  - name: fct_recovery
+    description: One row per post-Soviet country, with trough, recovery year and latest position.
+    columns:
+      - name: country
+        data_tests: [not_null, unique]
+      - name: trough_year
+        data_tests: [not_null]
+
+  - name: fct_convergence
+    description: Single-row regression of 1995 to 2022 growth on initial income.
+    columns:
+      - name: n_countries
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [15]

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quji Bichia | Senior Data Analyst</title>
+    <meta name="description" content="Data analytics portfolio of Quji Bichia, a senior data analyst with a PhD in economics." />
+    <meta name="author" content="Quji Bichia" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Quji Bichia | Senior Data Analyst" />
+    <meta property="og:description" content="Data analytics portfolio of Quji Bichia, a senior data analyst with a PhD in economics." />
+    <meta property="og:url" content="https://entropher.github.io/Data-Analytics/" />
+    <meta property="og:image" content="https://entropher.github.io/Data-Analytics/assets/img/preview.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header container">
+      <a class="logo" href="#main">Quji Bichia</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero container">
+        <div>
+          <h1>Senior data analyst with an economist's training</h1>
+          <p class="lede">
+            I use SQL, dbt, Python, R and Power BI to turn a business or policy question into a
+            number people can check. I hold a PhD in economics and teach analytics at university.
+          </p>
+          <div class="actions">
+            <a class="button" href="case-studies/post-soviet-recovery.html">Read the case study</a>
+            <a href="https://github.com/Entropher/Data-Analytics">See the code</a>
+          </div>
+        </div>
+        <figure class="chart" data-chart="index">
+          <figcaption>
+            <div class="chart-title">Income per person after the Soviet collapse</div>
+            <p class="chart-sub">Real GDP per capita, 1990 = 100, 15 countries</p>
+          </figcaption>
+          <div class="chart-control">
+            <label>Highlight <select></select></label>
+          </div>
+          <div class="plot"></div>
+          <p class="source">
+            Source: Maddison Project Database 2023 via Our World in Data. The dashed line is each
+            country's 1990 level.
+          </p>
+        </figure>
+      </section>
+
+      <section class="section container split" id="work">
+        <h2>Selected work</h2>
+        <article>
+          <h3>
+            <a href="case-studies/post-soviet-recovery.html"
+              >How long did post-Soviet economies take to recover?</a
+            >
+          </h3>
+          <p class="finding" style="margin-top: 14px">
+            Georgia had the deepest fall of the 15 countries and needed 22 years to get back to its
+            1990 income level. Poorer countries did not systematically catch up with richer ones.
+          </p>
+          <dl class="figures">
+            <div>
+              <dt>Georgia's income in 1994, as a share of its 1990 level</dt>
+              <dd>29%</dd>
+            </div>
+            <div>
+              <dt>years for Georgia to regain its 1990 level, in 2012</dt>
+              <dd>22</dd>
+            </div>
+            <div>
+              <dt>countries below their 1990 level in 2022</dt>
+              <dd>3 of 15</dd>
+            </div>
+          </dl>
+          <p>
+            Built with PostgreSQL, dbt and Python on public data. The models, tests and extraction
+            script are <a href="https://github.com/Entropher/Data-Analytics/tree/main/projects/post-soviet-recovery">in the repository</a>.
+          </p>
+        </article>
+      </section>
+
+      <section class="section container split" id="skills">
+        <h2>Skills</h2>
+        <dl class="skills">
+          <div>
+            <dt>SQL</dt>
+            <dd>
+              PostgreSQL, MySQL and Exasol. The
+              <a href="https://github.com/Entropher/Data-Analytics/tree/main/projects/post-soviet-recovery/models/marts/fct_recovery.sql">recovery model</a> uses window
+              functions to date each country's trough and recovery.
+            </dd>
+          </div>
+          <div>
+            <dt>Data modelling</dt>
+            <dd>
+              dbt and Databricks. The case study has staging and mart layers with
+              <a href="https://github.com/Entropher/Data-Analytics/tree/main/projects/post-soviet-recovery/tests">tests on keys, coverage and logic</a>.
+            </dd>
+          </div>
+          <div>
+            <dt>Statistics and economics</dt>
+            <dd>
+              R and Python. The case study estimates a
+              <a href="https://github.com/Entropher/Data-Analytics/tree/main/projects/post-soviet-recovery/models/marts/fct_convergence.sql">growth regression in SQL</a> and
+              states what 15 observations can and cannot show.
+            </dd>
+          </div>
+          <div>
+            <dt>Reporting</dt>
+            <dd>Power BI with DAX, and Excel.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section container split" id="teaching">
+        <h2>Teaching</h2>
+        <div>
+          <p class="finding">
+            I teach data analytics and microeconomics at university level, and I build data
+            education products.
+          </p>
+          <p>
+            Teaching shapes how I report results. An analysis is finished when someone outside the
+            project can follow the reasoning and repeat it.
+          </p>
+          <p><a href="https://datarunes.io/">Visit Datarunes</a></p>
+        </div>
+      </section>
+
+      <section class="section container split" id="about">
+        <img
+          class="portrait"
+          src="assets/img/portrait.jpg"
+          width="640"
+          height="800"
+          alt="Portrait of Quji Bichia"
+          loading="lazy"
+        />
+        <div>
+          <h2>About</h2>
+          <p style="margin-top: 16px">
+            I am a senior data analyst based in Tbilisi, Georgia, with a PhD in economics.
+          </p>
+          <p>
+            Economics taught me to ask what a number is being compared with, and what would have
+            happened otherwise. I bring those two questions to every analysis.
+          </p>
+          <p>I work in English and Georgian.</p>
+        </div>
+      </section>
+
+      <section class="section container contact" id="contact">
+        <h2>Contact</h2>
+        <p>LinkedIn is the best place to reach me.</p>
+        <div class="actions">
+          <a class="button" href="https://www.linkedin.com/in/qbichia/">Message me on LinkedIn</a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer container">
+      <span>© 2026 Quji Bichia</span>
+      <nav aria-label="Profiles">
+        <a href="https://github.com/Entropher">GitHub</a>
+        <a href="https://www.linkedin.com/in/qbichia/">LinkedIn</a>
+        <a href="https://datarunes.io/">Datarunes</a>
+      </nav>
+    </footer>
+    <script src="assets/data/recovery.js"></script>
+    <script src="assets/js/charts.js"></script>
+  </body>
+</html>

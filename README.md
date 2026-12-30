@@ -1,1 +1,20 @@
-# Data-Analytics
+# Data Analytics
+
+Portfolio of Quji Bichia, senior data analyst with a PhD in economics.
+
+## Projects
+
+| Project | Question | Stack |
+|---|---|---|
+| [Post-Soviet recovery](projects/post-soviet-recovery) | How long did 15 economies take to regain their 1990 income level, and did poorer ones catch up? | PostgreSQL, dbt, Python |
+
+## Repository layout
+
+- `index.html`, `case-studies/`, `assets/`: the portfolio site, in plain HTML, CSS and JavaScript with no build step
+- `projects/`: the code, data and tests behind each case study
+
+Open `index.html` in a browser to view the site locally.
+
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/qbichia/) · [Datarunes](https://datarunes.io/)

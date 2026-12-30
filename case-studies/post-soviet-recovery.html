@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How long did post-Soviet economies take to recover? | Quji Bichia</title>
+    <meta name="description" content="Georgia needed 22 years to regain its 1990 income level. A PostgreSQL and dbt case study on 15 countries." />
+    <meta name="author" content="Quji Bichia" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="How long did post-Soviet economies take to recover? | Quji Bichia" />
+    <meta property="og:description" content="Georgia needed 22 years to regain its 1990 income level. A PostgreSQL and dbt case study on 15 countries." />
+    <meta property="og:url" content="https://entropher.github.io/Data-Analytics/case-studies/post-soviet-recovery.html" />
+    <meta property="og:image" content="https://entropher.github.io/Data-Analytics/assets/img/preview.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header container">
+      <a class="logo" href="../index.html">Quji Bichia</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#teaching">Teaching</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main" class="container">
+      <header class="case-head">
+        <h1>How long did post&#8209;Soviet economies take to recover?</h1>
+        <p class="lede">
+          Georgia needed 22 years to regain its 1990 income level. Two of the 15 countries had
+          not done so by 2022, and Ukraine had fallen back below it.
+        </p>
+      </header>
+
+      <div class="case-body">
+        <figure class="chart" data-chart="index">
+          <figcaption>
+            <div class="chart-title">Income per person after the Soviet collapse</div>
+            <p class="chart-sub">Real GDP per capita, 1990 = 100, 15 countries</p>
+          </figcaption>
+          <div class="chart-control">
+            <label>Highlight <select></select></label>
+          </div>
+          <div class="plot"></div>
+          <p class="source">
+            Source: Maddison Project Database 2023 via Our World in Data. The dashed line is each
+            country's 1990 level.
+          </p>
+        </figure>
+
+        <h2>Why the baseline matters</h2>
+        <p>
+          Growth rates for this region often start in 1995 or 2000, close to the bottom of the
+          collapse. Measured from there, almost any path looks like a success.
+        </p>
+        <p>
+          I used 1990 as the baseline instead and asked two things: when income per person returned
+          to that level, and whether poorer countries then caught up with richer ones.
+        </p>
+
+        <h2>Recovery took between 11 and 31 years</h2>
+        <p>
+          Estonia was back at its 1990 level by 2001. Georgia fell furthest, to 29% of its 1990
+          level in 1994, and returned in 2012. Among the countries that recovered, only Tajikistan
+          took longer.
+        </p>
+        <figure class="chart" data-chart="years">
+          <figcaption>
+            <div class="chart-title">Georgia's recovery took twice as long as Estonia's</div>
+            <p class="chart-sub">Years from 1990 until GDP per capita was back at its 1990 level</p>
+          </figcaption>
+          <div class="plot" style="margin-top: 18px"></div>
+          <p class="source">
+            Source: Maddison Project Database 2023 via Our World in Data. Ukraine regained its 1990
+            level in 2007 but was below it again in 2022.
+          </p>
+        </figure>
+
+        <h2>Recovery did not mean catching up</h2>
+        <p>
+          Germany kept growing while these economies recovered. Georgia's income per person was 48%
+          of Germany's in 1990 and 40% in 2022, even though it was 54% higher than in 1990.
+        </p>
+        <p>
+          Only five countries were closer to Germany in 2022 than in 1990: Azerbaijan, Kazakhstan,
+          Lithuania, Russia and Turkmenistan. All except Lithuania are major oil or gas exporters.
+        </p>
+        <p>
+          Within the group, I found no clear sign that poorer countries grew faster. Regressing
+          1995 to 2022 growth on initial income gives a slope of −0.24 with a standard error of
+          0.66. Starting in 2000 or 2005 instead moves the slope to −0.42 and −0.60, which is still within about one standard error of zero.
+        </p>
+
+        <h2>Results by country</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Results by country">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Country</th>
+                <th scope="col">Lowest index (year)</th>
+                <th scope="col">1990 level regained</th>
+                <th scope="col">Index in 2022</th>
+                <th scope="col">Share of Germany, 1990</th>
+                <th scope="col">Share of Germany, 2022</th>
+              </tr>
+            </thead>
+            <tbody data-table="recovery"></tbody>
+          </table>
+        </div>
+        <p class="source">Index: 1990 = 100. Shares compare GDP per capita in the same year.</p>
+
+        <h2>How it was built</h2>
+        <p>
+          A Python script extracts 528 country-year rows. dbt loads them into PostgreSQL and builds
+          one staging view and three marts. Fourteen tests check for missing values, duplicate
+          keys, a complete 33-year panel, and recovery dates that come after the trough.
+        </p>
+        <p>
+          The recovery year is counted from the trough, so a brief gain before the fall is not
+          mistaken for a recovery:
+        </p>
+        <pre><code>select r.country, min(r.year) as recovery_year
+from ranked as r
+inner join trough as t using (country)
+where r.year &gt; t.trough_year
+  and r.index_base_100 &gt;= 100
+group by r.country</code></pre>
+        <p><a href="https://github.com/Entropher/Data-Analytics/tree/main/projects/post-soviet-recovery">See the full project and how to run it</a></p>
+
+        <h2>Limits</h2>
+        <ul>
+          <li>
+            The 1990 figures are the weakest part of the data. Soviet output was measured under
+            planned prices and included goods nobody would have bought at market value, so the
+            true fall in living standards may be smaller than shown.
+          </li>
+          <li>
+            GDP per capita is not household income. It largely misses informal work, which grew quickly in
+            the 1990s, and remittances.
+          </li>
+          <li>
+            The regression has 15 observations. The 95% interval for the slope runs from −1.7 to 1.2, so
+            modest convergence is still possible. It says nothing about causes.
+          </li>
+          <li>
+            Official statistics from Turkmenistan are widely considered unreliable, so its result
+            deserves extra caution.
+          </li>
+        </ul>
+      </div>
+    </main>
+    <footer class="site-footer container">
+      <span>© 2026 Quji Bichia</span>
+      <nav aria-label="Profiles">
+        <a href="https://github.com/Entropher">GitHub</a>
+        <a href="https://www.linkedin.com/in/qbichia/">LinkedIn</a>
+        <a href="https://datarunes.io/">Datarunes</a>
+      </nav>
+    </footer>
+    <script src="../assets/data/recovery.js"></script>
+    <script src="../assets/js/charts.js"></script>
+  </body>
+</html>

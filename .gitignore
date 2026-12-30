@@ -1,0 +1,6 @@
+target/
+logs/
+.venv/
+__pycache__/
+.user.yml
+.DS_Store
