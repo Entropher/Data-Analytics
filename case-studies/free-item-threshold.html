@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Should a shop lower the threshold for a free item? | Quji Bichia</title>
+    <meta name="description" content="More orders, less profit. An A/B test case study in R on simulated data." />
+    <meta name="author" content="Quji Bichia" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Should a shop lower the threshold for a free item? | Quji Bichia" />
+    <meta property="og:description" content="More orders, less profit. An A/B test case study in R on simulated data." />
+    <meta property="og:url" content="https://entropher.github.io/Data-Analytics/case-studies/free-item-threshold.html" />
+    <meta property="og:image" content="https://entropher.github.io/Data-Analytics/assets/img/preview.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header container">
+      <a class="logo" href="../index.html">Quji Bichia</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#teaching">Teaching</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main" class="container">
+      <header class="case-head">
+        <h1>Should a shop lower the threshold for a free item?</h1>
+        <p class="lede">
+          No. In this test the lower threshold brought in 3.2% more orders and 5.8% less gross
+          profit. Judging it on orders would have led to the wrong decision.
+        </p>
+        <p class="source">
+          The shop and all of its data are simulated. No company data was used.
+        </p>
+      </header>
+
+      <div class="case-body">
+        <figure class="chart" data-chart="effects">
+          <figcaption>
+            <div class="chart-title">Orders went up, gross profit went down</div>
+            <p class="chart-sub">
+              Change with a €30 threshold instead of €40, with 95% confidence intervals
+            </p>
+          </figcaption>
+          <div class="plot" style="margin-top: 18px"></div>
+          <p class="source">Simulated data: 14 days, 280,000 visitors in each arm.</p>
+        </figure>
+
+        <h2>The decision</h2>
+        <p>
+          An online shop gives a free daily item with every basket of €40 or more. Marketing expects
+          a €30 threshold to win more orders. Finance worries about paying for more free items.
+        </p>
+        <p>
+          Both can be right, so the test needs one deciding metric, chosen before it starts. I used
+          gross profit per visitor, after product, fulfilment and free item costs. The rule was to
+          lower the threshold only if the whole confidence interval was above zero.
+        </p>
+
+        <h2>Sizing the test</h2>
+        <p>
+          The smallest change worth acting on was set at 4%. At 80% power, gross profit per visitor
+          needs about 274,000 visitors per arm, against 171,000 for orders. Profit needs more
+          because it varies with basket size as well as with whether someone buys.
+        </p>
+        <p>
+          With 40,000 visitors a day, that means 14 days instead of 9. Two full weeks also cover
+          every weekday twice.
+        </p>
+
+        <h2>Why profit fell</h2>
+        <p>
+          Some customers add products to reach the threshold. Moving it from €40 to €30 moves that
+          effect to smaller baskets, and shoppers who would have spent €30 to €40 anyway now get the
+          item for free.
+        </p>
+        <figure class="chart" data-chart="baskets">
+          <figcaption>
+            <div class="chart-title">Orders bunch just above whichever threshold is set</div>
+            <p class="chart-sub">Orders per 1,000 visitors, by basket value</p>
+          </figcaption>
+          <div class="legend">
+            <span>€40 threshold (current)</span><span class="on">€30 threshold</span>
+          </div>
+          <div class="plot"></div>
+          <p class="source">Simulated data. Baskets of €5 to €80, in €5 steps.</p>
+        </figure>
+        <p>
+          Gross profit per order fell from €8.89 to €8.12, which outweighed the extra orders. Per
+          100,000 visitors, the shop earned about €2,800 less.
+        </p>
+
+        <h2>The metric decides the outcome</h2>
+        <p>
+          A single test can mislead, so I repeated it 500 times. The simulation's true effect is 4.2%
+          more orders and 4.3% less gross profit per visitor, which makes it possible to count wrong
+          decisions.
+        </p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Decisions by metric">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Deciding metric</th>
+                <th scope="col">Lower threshold wins</th>
+                <th scope="col">Current threshold wins</th>
+                <th scope="col">Inconclusive</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Orders per visitor</th><td>95%</td><td>0%</td><td>5%</td></tr>
+              <tr><th scope="row">Gross profit per visitor</th><td>0%</td><td>91%</td><td>9%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source">Share of 500 simulated tests, each with 280,000 visitors per arm.</p>
+        <p style="margin-top: 20px">
+          Judged on orders, 95% of tests would have rolled out the option that loses money. More
+          traffic would not help, because the test would be answering the wrong question more
+          precisely.
+        </p>
+
+        <h2>Recommendation</h2>
+        <p>
+          Keep the €40 threshold. The result depends on what the free item costs. At €3.00 the lower
+          threshold loses money, and it would break even at about €1.40. If Marketing wants more
+          orders, a cheaper item at €30 is the next test worth running.
+        </p>
+
+        <h2>How it was built</h2>
+        <p>
+          The simulation and analysis are in R. Each metric is a ratio of per-visitor averages, with
+          delta-method standard errors, because visitors are what the test randomises and orders are
+          not. Checks include a bootstrap comparison and an A/A test that should be significant about
+          5% of the time.
+        </p>
+        <pre><code>ratio_estimate &lt;- function(num, den = rep(1, length(num))) {
+  ratio &lt;- mean(num) / mean(den)
+  list(value = ratio, se = sd(num - ratio * den) / (mean(den) * sqrt(length(num))))
+}</code></pre>
+        <p><a href="https://github.com/Entropher/Data-Analytics/tree/main/projects/free-item-threshold">See the full project and how to run it</a></p>
+
+        <h2>Limits</h2>
+        <ul>
+          <li>
+            The size and direction of the effect come from my assumptions about margins, costs and
+            customer behaviour. The method carries over to a real shop. The numbers do not.
+          </li>
+          <li>
+            Visitors are independent and appear once. Real customers return, so a real test should
+            randomise by customer and check that the arms split evenly.
+          </li>
+          <li>
+            Two weeks cannot show whether customers won by the lower threshold come back. If they do,
+            the loss would be smaller than measured here.
+          </li>
+        </ul>
+      </div>
+    </main>
+    <footer class="site-footer container">
+      <span>© 2026 Quji Bichia</span>
+      <nav aria-label="Profiles">
+        <a href="https://github.com/Entropher">GitHub</a>
+        <a href="https://www.linkedin.com/in/qbichia/">LinkedIn</a>
+      </nav>
+    </footer>
+    <script src="../assets/data/threshold.js"></script>
+    <script src="../assets/js/charts.js"></script>
+  </body>
+</html>

@@ -1,8 +1,8 @@
-// Charts for the post-Soviet recovery case study. No dependencies.
-// Data comes from assets/data/recovery.js, which dbt results are exported to.
+// Charts for the case studies. No dependencies.
+// Data comes from assets/data/, which each project's scripts export to.
 (() => {
   const data = window.RECOVERY;
-  if (!data) return;
+  const threshold = window.THRESHOLD;
 
   const NS = "http://www.w3.org/2000/svg";
   const el = (name, attrs = {}, text) => {
@@ -11,8 +11,8 @@
     if (text !== undefined) node.textContent = text;
     return node;
   };
-  const countries = data.recovery.map((r) => r.country).sort();
-  const years = data.series.Georgia.index.map((_, i) => data.startYear + i);
+  const countries = data?.recovery.map((r) => r.country).sort();
+  const years = data?.series.Georgia.index.map((_, i) => data.startYear + i);
 
   const makeTooltip = (plot) => {
     const tip = document.createElement("div");
@@ -201,7 +201,120 @@
     });
   };
 
-  document.querySelectorAll("[data-chart=index]").forEach(lineChart);
-  document.querySelectorAll("[data-chart=years]").forEach(barChart);
-  document.querySelectorAll("[data-table=recovery]").forEach(table);
+  const percent = (v) => `${v < 0 ? "\u2212" : "+"}${Math.abs(100 * v).toFixed(1)}%`;
+
+  const addTooltip = (node, tip, x, y, value, label) => {
+    node.addEventListener("pointerenter", () => tip.show(x, y, value, label));
+    node.addEventListener("focus", () => tip.show(x, y, value, label));
+    node.addEventListener("pointerleave", tip.hide);
+    node.addEventListener("blur", tip.hide);
+  };
+
+  // Relative change per metric with its 95% interval.
+  const effectChart = (figure) => {
+    const plot = figure.querySelector(".plot");
+    const tip = makeTooltip(plot);
+    onResize(plot, () => {
+      plot.querySelector("svg")?.remove();
+      tip.hide();
+      const W = plot.clientWidth;
+      const narrow = W < 560;
+      const left = narrow ? 8 : 190;
+      const right = 16;
+      const band = narrow ? 80 : 52;
+      const H = threshold.results.length * band + 30;
+      const x = (v) => left + ((v + 0.12) / 0.2) * (W - left - right);
+      const svg = el("svg", {
+        viewBox: `0 0 ${W} ${H}`, height: H, role: "group",
+        "aria-label": "Change with the lower threshold, by metric, with 95% confidence intervals",
+      });
+      (narrow ? [-0.1, -0.05, 0, 0.05] : [-0.12, -0.08, -0.04, 0, 0.04, 0.08]).forEach((v) => {
+        svg.append(el("line", { class: v ? "grid" : "zero", x1: x(v), x2: x(v), y1: 0, y2: H - 26 }));
+        svg.append(el("text", {
+          x: x(v), y: H - 6, "text-anchor": "middle",
+        }, v ? percent(v).replace(".0", "") : "0"));
+      });
+      threshold.results.forEach((r, i) => {
+        const top = i * band;
+        const mid = top + (narrow ? 56 : band / 2);
+        const key = r.metric === "Gross profit per visitor";
+        const range = `95% interval ${percent(r.ci_low)} to ${percent(r.ci_high)}`;
+        const g = el("g", {
+          class: "row", tabindex: 0, role: "img", "aria-label": `${r.metric}: ${percent(r.lift)}, ${range}`,
+        });
+        g.append(el("rect", { x: 0, y: top, width: W, height: band, fill: "transparent" }));
+        g.append(el("text", {
+          class: key ? "strong" : "", x: narrow ? left : left - 16, y: narrow ? top + 18 : mid + 4,
+          "text-anchor": narrow ? "start" : "end",
+        }, r.metric));
+        g.append(el("line", {
+          class: key ? "interval on" : "interval", x1: x(r.ci_low), x2: x(r.ci_high), y1: mid, y2: mid,
+        }));
+        g.append(el("circle", { class: key ? "dot" : "dot context", cx: x(r.lift), cy: mid, r: 6 }));
+        g.append(el("text", { class: "strong", x: x(r.lift), y: mid - 11, "text-anchor": "middle" }, percent(r.lift)));
+        addTooltip(g, tip, x(r.lift), mid - 14, percent(r.lift), range);
+        svg.append(g);
+      });
+      plot.prepend(svg);
+    });
+  };
+
+  // Orders by basket size in each arm, as paired columns.
+  const basketChart = (figure) => {
+    const plot = figure.querySelector(".plot");
+    const tip = makeTooltip(plot);
+    const arms = [["current", "\u20ac40 threshold"], ["lower", "\u20ac30 threshold"]];
+    const bins = [...new Set(threshold.baskets.map((b) => b.from))].filter((f) => f >= 5);
+    onResize(plot, () => {
+      plot.querySelector("svg")?.remove();
+      tip.hide();
+      const W = plot.clientWidth;
+      const H = 280;
+      const m = { top: 20, right: 4, bottom: 28, left: 24 };
+      const band = (W - m.left - m.right) / bins.length;
+      const bar = Math.min(20, (band - 6) / 2);
+      const y = (v) => H - m.bottom - (v / 9) * (H - m.top - m.bottom);
+      const svg = el("svg", {
+        viewBox: `0 0 ${W} ${H}`, height: H, role: "group",
+        "aria-label": "Orders per 1,000 visitors by basket value, in each arm",
+      });
+      [0, 3, 6, 9].forEach((v) => {
+        svg.append(el("line", { class: "grid", x1: m.left, x2: W - m.right, y1: y(v), y2: y(v) }));
+        svg.append(el("text", { x: m.left - 8, y: y(v) + 4, "text-anchor": "end" }, v));
+      });
+      bins.forEach((from, i) => {
+        const start = m.left + i * band;
+        const mid = start + band / 2;
+        if (from % 10 === 0) svg.append(el("text", { x: start, y: H - 6, "text-anchor": "middle" }, `\u20ac${from}`));
+        const values = arms.map(([arm]) => threshold.baskets.find((b) => b.arm === arm && b.from === from).orders_per_1000);
+        const text = `${values[0].toFixed(1)} at \u20ac40, ${values[1].toFixed(1)} at \u20ac30`;
+        const label = `Baskets \u20ac${from} to \u20ac${from + 5}`;
+        const g = el("g", { class: "row", tabindex: 0, role: "img", "aria-label": `${label}: ${text}` });
+        g.append(el("rect", { x: start, y: m.top, width: band, height: H - m.top - m.bottom, fill: "transparent" }));
+        values.forEach((v, k) => {
+          const h = y(0) - y(v);
+          const r = Math.min(3, h, bar / 2);
+          const left = k ? mid + 1 : mid - 1 - bar;
+          g.append(el("path", {
+            class: k ? "bar on" : "bar",
+            d: `M${left},${y(0)}v${-(h - r)}a${r},${r} 0 0 1 ${r},${-r}h${bar - 2 * r}a${r},${r} 0 0 1 ${r},${r}v${h - r}z`,
+          }));
+        });
+        addTooltip(g, tip, mid, y(Math.max(...values)), text, label);
+        svg.append(g);
+      });
+      plot.prepend(svg);
+    });
+  };
+
+  const draw = (selector, render) => document.querySelectorAll(selector).forEach(render);
+  if (data) {
+    draw("[data-chart=index]", lineChart);
+    draw("[data-chart=years]", barChart);
+    draw("[data-table=recovery]", table);
+  }
+  if (threshold) {
+    draw("[data-chart=effects]", effectChart);
+    draw("[data-chart=baskets]", basketChart);
+  }
 })();

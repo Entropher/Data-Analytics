@@ -100,6 +100,7 @@ p:last-child { margin-bottom: 0; }
 .skills dd { margin: 0; color: var(--ink-2); }
 
 .jobs article + article { margin-top: 40px; }
+.work article + article { margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--rule); }
 .jobs .dates { color: var(--ink-2); margin: 4px 0 12px; }
 .jobs ul { margin: 0; padding-left: 1.2em; }
 .jobs li { max-width: 66ch; margin-bottom: 0.45em; }
@@ -144,6 +145,10 @@ p:last-child { margin-bottom: 0; }
 .plot .line { fill: none; stroke: var(--context); stroke-width: 1.25; stroke-linejoin: round; }
 .plot .line.on { stroke: var(--accent); stroke-width: 3; }
 .plot .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.plot .dot.context { fill: #74857c; }
+.plot .zero { stroke: var(--ink-2); }
+.plot .interval { stroke: #74857c; stroke-width: 2; }
+.plot .interval.on { stroke: var(--accent); stroke-width: 3; }
 .plot .bar { fill: var(--context); }
 .plot .bar.on { fill: var(--accent); }
 .plot .row:hover .bar, .plot .row:focus .bar { opacity: 0.8; }
@@ -162,6 +167,18 @@ p:last-child { margin-bottom: 0; }
 }
 .tooltip strong { display: block; font-size: 1rem; }
 .tooltip[hidden] { display: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 4px; font-size: 0.92rem; color: var(--ink-2); }
+.legend span::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 7px;
+  border-radius: 3px;
+  background: var(--context);
+  vertical-align: -1px;
+}
+.legend .on::before { background: var(--accent); }
 .source { color: var(--ink-2); font-size: 0.85rem; margin-top: 14px; }
 
 /* Case study */

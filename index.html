@@ -44,7 +44,7 @@
           </p>
           <div class="actions">
             <a class="button" href="assets/Quji_Bichia_CV.pdf" download>Download CV (PDF)</a>
-            <a href="case-studies/post-soviet-recovery.html">Read the case study</a>
+            <a href="#work">See my work</a>
           </div>
         </div>
         <figure class="chart" data-chart="index">
@@ -65,6 +65,7 @@
 
       <section class="section container split" id="work">
         <h2>Selected work</h2>
+        <div class="work">
         <article>
           <h3>
             <a href="case-studies/post-soviet-recovery.html"
@@ -94,6 +95,36 @@
             script are <a href="https://github.com/Entropher/Data-Analytics/tree/main/projects/post-soviet-recovery">in the repository</a>.
           </p>
         </article>
+        <article>
+          <h3>
+            <a href="case-studies/free-item-threshold.html"
+              >Should a shop lower the threshold for a free item?</a
+            >
+          </h3>
+          <p class="finding" style="margin-top: 14px">
+            An A/B test on simulated data, where the lower threshold wins more orders and loses
+            money. The metric chosen before the test decides which result the business acts on.
+          </p>
+          <dl class="figures">
+            <div>
+              <dt>orders per visitor with the lower threshold</dt>
+              <dd>+3.2%</dd>
+            </div>
+            <div>
+              <dt>gross profit per visitor with the lower threshold</dt>
+              <dd>−5.8%</dd>
+            </div>
+            <div>
+              <dt>of 500 repeated tests pick the losing option when judged on orders</dt>
+              <dd>95%</dd>
+            </div>
+          </dl>
+          <p>
+            Built in R, from sample size to recommendation. The simulation, analysis and tests are
+            <a href="https://github.com/Entropher/Data-Analytics/tree/main/projects/free-item-threshold">in the repository</a>.
+          </p>
+        </article>
+        </div>
       </section>
 
       <section class="section container split" id="experience">
@@ -170,16 +201,17 @@
           <div>
             <dt>Data modelling</dt>
             <dd>
-              dbt and Databricks. The case study has staging and mart layers with
+              dbt and Databricks. The recovery study has staging and mart layers with
               <a href="https://github.com/Entropher/Data-Analytics/tree/main/projects/post-soviet-recovery/tests">tests on keys, coverage and logic</a>.
             </dd>
           </div>
           <div>
             <dt>Statistics and economics</dt>
             <dd>
-              R, Python and A/B testing in Optimizely. The case study estimates a
-              <a href="https://github.com/Entropher/Data-Analytics/tree/main/projects/post-soviet-recovery/models/marts/fct_convergence.sql">growth regression in SQL</a> and
-              states what 15 observations can and cannot show.
+              R, Python and A/B testing in Optimizely. The
+              <a href="https://github.com/Entropher/Data-Analytics/tree/main/projects/free-item-threshold">threshold test</a> covers power, delta-method intervals and metric
+              choice in R. The recovery study includes a
+              <a href="https://github.com/Entropher/Data-Analytics/tree/main/projects/post-soviet-recovery/models/marts/fct_convergence.sql">growth regression in SQL</a>.
             </dd>
           </div>
           <div>
