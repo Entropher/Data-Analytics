@@ -25,6 +25,7 @@
       <a class="logo" href="#main">Quji Bichia</a>
       <nav class="nav" aria-label="Main navigation">
         <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#teaching">Teaching</a>
         <a href="#about">About</a>
@@ -37,12 +38,13 @@
         <div>
           <h1>Senior data analyst with an economist's training</h1>
           <p class="lede">
-            I use SQL, dbt, Python, R and Power BI to turn a business or policy question into a
-            number people can check. I hold a PhD in economics and teach analytics at university.
+            I automate reporting, analyse A/B tests and build dashboards for executives, with 5+
+            years in finance, e&#8209;commerce and official statistics. Open to remote roles, or hybrid
+            in Tbilisi.
           </p>
           <div class="actions">
-            <a class="button" href="case-studies/post-soviet-recovery.html">Read the case study</a>
-            <a href="https://github.com/Entropher/Data-Analytics">See the code</a>
+            <a class="button" href="assets/Quji_Bichia_CV.pdf" download>Download CV (PDF)</a>
+            <a href="case-studies/post-soviet-recovery.html">Read the case study</a>
           </div>
         </div>
         <figure class="chart" data-chart="index">
@@ -94,13 +96,70 @@
         </article>
       </section>
 
+      <section class="section container split" id="experience">
+        <h2>Experience</h2>
+        <div class="jobs">
+          <article>
+            <h3>Senior Data Analyst, Data and Operational Excellence Hub</h3>
+            <p class="dates">January 2025 to present</p>
+            <ul>
+              <li>
+                Cut weekly report preparation from 8 hours to under 1 by automating the pipeline in
+                Python.
+              </li>
+              <li>
+                Analysed 20+ A/B tests in Optimizely on email, site UX and promotions, helping teams
+                choose variants by order volume and gross profit.
+              </li>
+              <li>
+                Built the first monthly refunds report in SQL, covering 3 shops and about 2,000
+                requests a month.
+              </li>
+              <li>
+                Design and maintain Power BI dashboards on daily performance, orders and marketing
+                for executives.
+              </li>
+            </ul>
+          </article>
+          <article>
+            <h3>Global Data Analyst, FINCA Impact Finance</h3>
+            <p class="dates">December 2021 to January 2025</p>
+            <ul>
+              <li>
+                Led the consolidation of fragmented databases into a single source of truth with
+                standard KPI definitions.
+              </li>
+              <li>Migrated legacy SAS code to R, reducing processing time by about 30%.</li>
+              <li>
+                Built branch-level retention reports in R and Power BI, which gave local managers
+                their first view of churn patterns.
+              </li>
+              <li>
+                Reported on collections, roll rates and retention across 5 country subsidiaries.
+              </li>
+            </ul>
+          </article>
+          <article>
+            <h3>Senior Specialist, National Statistics Office of Georgia</h3>
+            <p class="dates">February 2021 to December 2021</p>
+            <ul>
+              <li>Cut the time needed for periodic reporting by 90% with R and Excel macros.</li>
+              <li>
+                Produced the Residential Property Price Index in R and developed a hedonic
+                regression model for quality-adjusted smartphone prices.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
       <section class="section container split" id="skills">
         <h2>Skills</h2>
         <dl class="skills">
           <div>
             <dt>SQL</dt>
             <dd>
-              PostgreSQL, MySQL and Exasol. The
+              PostgreSQL, BigQuery, MySQL and Exasol. The
               <a href="https://github.com/Entropher/Data-Analytics/tree/main/projects/post-soviet-recovery/models/marts/fct_recovery.sql">recovery model</a> uses window
               functions to date each country's trough and recovery.
             </dd>
@@ -115,14 +174,14 @@
           <div>
             <dt>Statistics and economics</dt>
             <dd>
-              R and Python. The case study estimates a
+              R, Python and A/B testing in Optimizely. The case study estimates a
               <a href="https://github.com/Entropher/Data-Analytics/tree/main/projects/post-soviet-recovery/models/marts/fct_convergence.sql">growth regression in SQL</a> and
               states what 15 observations can and cannot show.
             </dd>
           </div>
           <div>
             <dt>Reporting</dt>
-            <dd>Power BI with DAX, and Excel.</dd>
+            <dd>Power BI with DAX (Microsoft certified, PL-300), Looker, Tableau and Excel.</dd>
           </div>
         </dl>
       </section>
@@ -131,14 +190,15 @@
         <h2>Teaching</h2>
         <div>
           <p class="finding">
-            I teach data analytics and microeconomics at university level, and I build data
-            education products.
+            I have taught economics and data analytics at university since 2016, to BA, MA and PhD
+            students.
           </p>
           <p>
-            Teaching shapes how I report results. An analysis is finished when someone outside the
-            project can follow the reasoning and repeat it.
+            I am a professor at Javakhishvili Tbilisi State University, Business and Technology
+            University, and European University. My courses cover microeconomics and data analytics
+            with Excel, SQL and Power BI. I have also supervised graduate theses in quantitative
+            methods and statistical modelling.
           </p>
-          <p><a href="https://datarunes.io/">Visit Datarunes</a></p>
         </div>
       </section>
 
@@ -154,21 +214,42 @@
         <div>
           <h2>About</h2>
           <p style="margin-top: 16px">
-            I am a senior data analyst based in Tbilisi, Georgia, with a PhD in economics.
+            I am a senior data analyst based in Tbilisi, Georgia. Economics taught me to ask what a
+            number is being compared with, and what would have happened otherwise.
           </p>
-          <p>
-            Economics taught me to ask what a number is being compared with, and what would have
-            happened otherwise. I bring those two questions to every analysis.
-          </p>
-          <p>I work in English and Georgian.</p>
+          <dl class="skills" style="margin-top: 28px">
+            <div>
+              <dt>Education</dt>
+              <dd>
+                PhD in Economics, Javakhishvili Tbilisi State University, 2020<br />
+                MA in Economics, ISET, 2013<br />
+                BA in Economics and Business Administration, Javakhishvili Tbilisi State University,
+                2011
+              </dd>
+            </div>
+            <div>
+              <dt>Certifications</dt>
+              <dd>
+                Microsoft Power BI Data Analyst Associate (PL-300), 2025<br />
+                Google Data Analytics Professional Certificate, 2022
+              </dd>
+            </div>
+            <div>
+              <dt>Languages</dt>
+              <dd>Georgian (native), English (C2), Russian (B2), German (A2)</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
       <section class="section container contact" id="contact">
         <h2>Contact</h2>
-        <p>LinkedIn is the best place to reach me.</p>
+        <p>
+          I am looking for data analyst and senior data analyst roles, remote or hybrid in Tbilisi.
+        </p>
         <div class="actions">
-          <a class="button" href="https://www.linkedin.com/in/qbichia/">Message me on LinkedIn</a>
+          <a class="button" href="mailto:q.bichia@gmail.com">q.bichia@gmail.com</a>
+          <a href="https://www.linkedin.com/in/qbichia/">LinkedIn</a>
         </div>
       </section>
     </main>
@@ -177,7 +258,6 @@
       <nav aria-label="Profiles">
         <a href="https://github.com/Entropher">GitHub</a>
         <a href="https://www.linkedin.com/in/qbichia/">LinkedIn</a>
-        <a href="https://datarunes.io/">Datarunes</a>
       </nav>
     </footer>
     <script src="assets/data/recovery.js"></script>

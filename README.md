@@ -17,4 +17,4 @@ Open `index.html` in a browser to view the site locally.
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/qbichia/) · [Datarunes](https://datarunes.io/)
+[q.bichia@gmail.com](mailto:q.bichia@gmail.com) · [LinkedIn](https://www.linkedin.com/in/qbichia/) · [CV (PDF)](assets/Quji_Bichia_CV.pdf)

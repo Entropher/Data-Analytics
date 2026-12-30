@@ -99,6 +99,11 @@ p:last-child { margin-bottom: 0; }
 .skills dt { font-weight: 650; }
 .skills dd { margin: 0; color: var(--ink-2); }
 
+.jobs article + article { margin-top: 40px; }
+.jobs .dates { color: var(--ink-2); margin: 4px 0 12px; }
+.jobs ul { margin: 0; padding-left: 1.2em; }
+.jobs li { max-width: 66ch; margin-bottom: 0.45em; }
+
 .portrait { width: min(280px, 100%); border-radius: 6px; }
 
 .contact h2 { margin-bottom: 14px; }
